@@ -50,7 +50,7 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
 {prioritetnyyPodbor && <PrioritetnyyPodbor podbor={d.podbor} zagolovok={d.zagolovok} klyuch={klyuch} />}
 
 {d.sekcii.map((s) => (
-  <section class="sekciya" data-sekciya data-vid-sekcii={s.vid}>
+  <section class="sekciya" id={s.tip === 'illyustraciya' ? s.vid : undefined} data-sekciya data-vid-sekcii={s.vid}>
     {s.zagolovok && <h2 class="sekciya__zagolovok">{s.zagolovok}</h2>}
     {s.opisanie && <p class="sekciya__vvodnyy-tekst">{s.opisanie}</p>}
 
