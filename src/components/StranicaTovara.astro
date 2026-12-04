@@ -27,8 +27,8 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
   </div>
 
   {d.kartinka && (
-    <div class="tovar-verh__kartinka">
-      <img src={put(d.kartinka)} alt={d.kartinka_alt ?? d.zagolovok} />
+    <div class:list={['tovar-verh__kartinka', { 'tovar-verh__kartinka--celikom': d.illyustraciya_celikom }]}>
+      <img src={put(d.kartinka)} alt={d.kartinka_alt ?? d.zagolovok} width={d.shirina} height={d.vysota} />
     </div>
   )}
   {d.media_placeholder && <MaterialyAft vid="foto" zagolovok={d.zagolovok} />}
@@ -54,7 +54,12 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
     {s.zagolovok && <h2 class="sekciya__zagolovok">{s.zagolovok}</h2>}
     {s.opisanie && <p class="sekciya__vvodnyy-tekst">{s.opisanie}</p>}
 
-    {s.tip === 'tekst' && <div class="sekciya__tekst">{s.abzacy.map((p) => <p>{p}</p>)}</div>}
+    {s.tip === 'tekst' && (
+      <div class="sekciya__tekst">
+        {s.shagi?.length > 0 && <ol>{s.shagi.map((shag) => <li>{shag}</li>)}</ol>}
+        {s.abzacy.map((p) => <p>{p}</p>)}
+      </div>
+    )}
 
     {s.tip === 'illyustraciya' && (
       <figure class:list={['sekciya__illyustraciya', { 'sekciya__illyustraciya--para': s.dop_illyustraciya }]}>
@@ -236,6 +241,8 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
   .sekciya__tekst p { margin: 0 0 16px; max-width: 85ch; font-size: 16px; line-height: 1.7; }
   .sekciya__tekst p:last-child { margin-bottom: 0; }
   .sekciya__tekst a { text-decoration: underline; text-underline-offset: 4px; }
+  .sekciya__tekst ol { margin: 0 0 16px; padding-inline-start: 1.5em; max-width: 85ch; font-size: 16px; line-height: 1.7; }
+  .sekciya__tekst li + li { margin-top: 8px; }
   .materialy-tovara { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
   .komplektaciya { margin-bottom: 28px; }
   .komplektaciya:last-child { margin-bottom: 0; }
@@ -290,6 +297,8 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
   .tovar-verh__knopka:hover { color: #fff; opacity: .9; }
   .tovar-verh__kartinka { border-radius: var(--radius-karta); overflow: hidden; background: #e8e6de; min-height: 340px; }
   .tovar-verh__kartinka img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tovar-verh__kartinka--celikom { display: grid; align-items: center; background: #f3f2ef; }
+  .tovar-verh__kartinka--celikom img { height: auto; }
 
   .fakty { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; padding: 16px var(--pole-bok) 0; }
   .fakt { background: #ffffff; border-radius: var(--radius-karta); padding: 22px 24px 24px; }
@@ -420,6 +429,7 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
   @media (max-width: 1024px) {
     .tovar-verh { grid-template-columns: 1fr; }
     .tovar-verh__kartinka { min-height: 260px; }
+    .tovar-verh__kartinka--celikom { min-height: 0; }
   }
 
   @media (max-width: 768px) {

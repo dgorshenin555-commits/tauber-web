@@ -19,7 +19,8 @@
     {
       "zagolovok": "ЗСП1 — отбор пробы из подземных резервуаров",
       "opisanie": "Одна точка отбора. Подача продукта ручным насосом; также для заглублённых трубопроводов.",
-      "media_placeholder": true,
+      "kartinka": "/images/svkt/zsp1-sampling.webp",
+      "illyustraciya_celikom": true,
       "vedyot_na": "zsp1",
       "nomer": "ЗСП1"
     },
