@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="405" viewBox="0 0 720 405" role="img" aria-labelledby="title description" xml:lang="ru">
+  <title id="title">Наружная изоляция ВУС-3 в разрезе</title>
+  <desc id="description">На продольном разрезе слои показаны ступенчато. На поперечном разрезе они образуют концентрические кольца вокруг полости трубы. Сталь заштрихована, адгезионный слой обозначен светло-серой полосой, полиэтиленовая оболочка — тёмно-серой.</desc>
+
+  <defs>
+    <pattern id="steel-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#f1f2f2"/>
+      <path d="M0 0v9" stroke="#818a90" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect width="720" height="405" rx="12" fill="#f8f9f9"/>
+
+  <!-- Продольный разрез. Ступени открывают каждый слой. -->
+  <g stroke="#263238" stroke-width="2" stroke-linejoin="miter">
+    <path d="M44 186h394v20H44z M44 300h394v20H44z" fill="url(#steel-hatch)"/>
+    <path d="M156 179h282v7H156z M156 320h282v7H156z" fill="#aab7bd"/>
+    <path d="M266 165h172v14H266z M266 327h172v14H266z" fill="#36434a"/>
+  </g>
+
+  <!-- Поперечный разрез на участке с полным покрытием. -->
+  <g stroke="#263238" stroke-width="2">
+    <circle cx="590" cy="253" r="88" fill="#36434a"/>
+    <circle cx="590" cy="253" r="74" fill="#aab7bd"/>
+    <circle cx="590" cy="253" r="67" fill="url(#steel-hatch)"/>
+    <circle cx="590" cy="253" r="47" fill="#f8f9f9"/>
+  </g>
+  <g fill="none" stroke="#929ca0" stroke-width="1.4" stroke-dasharray="11 5 2 5">
+    <path d="M25 253h432 M492 253h196 M590 154v198"/>
+  </g>
+
+  <g fill="none" stroke="#424d53" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M44 103h58v42l-6 49"/>
+    <path d="M241 103h16v32l-57 48"/>
+    <path d="M471 117h-63l-56 55"/>
+  </g>
+  <g fill="#263238" stroke="#f8f9f9" stroke-width="1.8">
+    <circle cx="96" cy="194" r="4.4"/>
+    <circle cx="200" cy="183" r="4.4"/>
+    <circle cx="352" cy="172" r="4.4"/>
+  </g>
+
+  <g fill="#1c252a" font-family="system-ui, sans-serif" font-size="28" font-weight="600">
+    <text x="44" y="53">Стальная<tspan x="44" dy="32">труба</tspan></text>
+    <text x="241" y="53">Адгезионный<tspan x="241" dy="32">слой</tspan></text>
+    <text x="471" y="53">Наружный слой</text>
+    <text x="471" y="78" font-size="23" font-weight="460">Экструдированный<tspan x="471" dy="26">полиэтилен</tspan></text>
+  </g>
+  <g fill="#424d53" font-family="system-ui, sans-serif" font-size="23" text-anchor="middle">
+    <text x="241" y="377">Продольный разрез</text>
+    <text x="590" y="377">Поперечный разрез</text>
+  </g>
+</svg>
