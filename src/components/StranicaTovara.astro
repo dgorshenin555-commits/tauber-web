@@ -57,8 +57,11 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
     {s.tip === 'tekst' && <div class="sekciya__tekst">{s.abzacy.map((p) => <p>{p}</p>)}</div>}
 
     {s.tip === 'illyustraciya' && (
-      <figure class="sekciya__illyustraciya">
+      <figure class:list={['sekciya__illyustraciya', { 'sekciya__illyustraciya--para': s.dop_illyustraciya }]}>
         <img src={put(s.kartinka)} alt={s.kartinka_alt} width={s.shirina} height={s.vysota} loading="lazy" />
+        {s.dop_illyustraciya && (
+          <img class="sekciya__dop-illyustraciya" src={put(s.dop_illyustraciya.kartinka)} alt={s.dop_illyustraciya.kartinka_alt} width={s.dop_illyustraciya.shirina} height={s.dop_illyustraciya.vysota} loading="lazy" />
+        )}
         {s.podpis && <figcaption>{s.podpis}</figcaption>}
       </figure>
     )}
@@ -310,6 +313,15 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
   }
   .sekciya__illyustraciya img { display: block; width: min(100%, 600px); height: auto; margin-inline: auto; }
   .sekciya__illyustraciya figcaption { max-width: 48ch; font-size: 16px; line-height: 1.6; color: var(--tekst-vtoroy); }
+  .sekciya__illyustraciya--para {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 24px);
+  }
+  .sekciya__illyustraciya--para figcaption { grid-column: 1 / -1; max-width: 85ch; }
+  .sekciya__dop-illyustraciya { border-radius: 12px; }
+  @media (max-width: 820px) {
+    .sekciya__illyustraciya--para { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (max-width: 600px) {
     .sekciya__illyustraciya { grid-template-columns: minmax(0, 1fr); }
   }
