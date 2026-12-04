@@ -92,4 +92,16 @@ describe('страницы товаров', () => {
       expect(existsSync(`dist/catalog/${klyuch}/index.html`), `ссылка ${h} ведёт в пустоту`).toBe(true);
     }
   });
+
+  it('карточка трубопроводов для авиакеросина открывает свою страницу в каталоге', () => {
+    const $ = stranica('pipelines');
+    const kartochka = $('[data-kartochka-razdela]').filter((_, el) =>
+      $(el).find('h3').text().trim() === 'Трубопроводы для авиационного керосина');
+
+    expect(kartochka.find('a').attr('href')).toBe('/tauber-web/catalog/aviation-kerosene-pipelines/');
+
+    const tovar = stranica('aviation-kerosene-pipelines');
+    expect(tovar('h1').text().trim()).toBe('Трубопроводы для авиационного керосина');
+    expect(tovar('.tovar-verh__nazad').attr('href')).toBe('/tauber-web/catalog/pipelines/');
+  });
 });
