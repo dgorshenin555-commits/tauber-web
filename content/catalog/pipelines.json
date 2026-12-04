@@ -24,8 +24,9 @@
     },
     {
       "zagolovok": "Трубопроводы для авиационного керосина",
-      "opisanie": "Решения для безопасной транспортировки авиационного топлива",
-      "kartinka": "/images/pipe-4.png"
+      "opisanie": "Стальные трубы и соединительные детали с заводским покрытием для ТЗК и ЦЗС",
+      "kartinka": "/images/pipelines-aviation/coated-pipe.webp",
+      "vedyot_na": "aviation-kerosene-pipelines"
     }
   ],
   "preimushchestva": [

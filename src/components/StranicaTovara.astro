@@ -28,7 +28,7 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
 
   {d.kartinka && (
     <div class="tovar-verh__kartinka">
-      <img src={put(d.kartinka)} alt={d.zagolovok} />
+      <img src={put(d.kartinka)} alt={d.kartinka_alt ?? d.zagolovok} />
     </div>
   )}
   {d.media_placeholder && <MaterialyAft vid="foto" zagolovok={d.zagolovok} />}
@@ -73,7 +73,7 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
         {s.elementy.map((e) => (
           <article class="reshenie">
             <div class="reshenie__telo">
-              {e.kartinka && <div class="reshenie__kartinka"><img src={put(e.kartinka)} alt={e.zagolovok} loading="lazy" /></div>}
+              {e.kartinka && <div class="reshenie__kartinka"><img src={put(e.kartinka)} alt={e.kartinka_alt ?? e.zagolovok} loading="lazy" /></div>}
               {e.znachok && <span class="ms blok__znachok" aria-hidden="true">{e.znachok}</span>}
               <h3 class="reshenie__nazvanie">{e.vedyot_na ? <a href={put(`/catalog/${e.vedyot_na}/`)}>{e.zagolovok} <span aria-hidden="true">→</span></a> : e.zagolovok}</h3>
               {e.opisanie && <p class="reshenie__opisanie">{e.opisanie}</p>}
@@ -448,6 +448,35 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
   .tovar-verh { grid-template-columns: minmax(0,45fr) minmax(0,55fr); }
   .tovar-verh__zagolovok { font-size: clamp(30px, 3.5vw, 56px); }
   .sekciya__kartochki, .sekciya__bloki { grid-template-columns: repeat(auto-fit, minmax(min(100%,250px),1fr)); }
+  .fakty[data-stranica="aviation-kerosene-pipelines"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  [data-vid-sekcii="zashchita-trub"] .reshenie__opisanie,
+  [data-vid-sekcii="postavki-trub"] .reshenie__opisanie {
+    font-size: 15px;
+    color: var(--tekst-vtoroy);
+  }
+  @media (max-width: 1024px) {
+    .fakty[data-stranica="aviation-kerosene-pipelines"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 540px) and (max-width: 1100px) {
+    [data-vid-sekcii="zashchita-trub"] .sekciya__kartochki {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 480px) {
+    .fakty[data-stranica="aviation-kerosene-pipelines"] { gap: 8px; }
+    .fakty[data-stranica="aviation-kerosene-pipelines"] .fakt {
+      padding: 14px;
+      border-radius: 22px;
+    }
+    .fakty[data-stranica="aviation-kerosene-pipelines"] .fakt__zagolovok {
+      margin-top: 6px;
+      font-size: 17px;
+    }
+  }
   @media (min-width: 900px) {
     [data-vid-sekcii="komponovka"] .sekciya__kartochki { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     [data-vid-sekcii="komponovka"] .reshenie { grid-column: span 2; }
