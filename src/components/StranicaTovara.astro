@@ -54,20 +54,20 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
     {s.zagolovok && <h2 class="sekciya__zagolovok">{s.zagolovok}</h2>}
     {s.opisanie && <p class="sekciya__vvodnyy-tekst">{s.opisanie}</p>}
 
-    {s.tip === 'tekst' && (
-      <div class="sekciya__tekst">
-        {s.shagi?.length > 0 && <ol>{s.shagi.map((shag) => <li>{shag}</li>)}</ol>}
-        {s.abzacy.map((p) => <p>{p}</p>)}
-      </div>
-    )}
+    {s.tip === 'tekst' && <div class="sekciya__tekst">{s.abzacy.map((p) => <p>{p}</p>)}</div>}
 
     {s.tip === 'illyustraciya' && (
-      <figure class:list={['sekciya__illyustraciya', { 'sekciya__illyustraciya--para': s.dop_illyustraciya }]}>
+      <figure class:list={['sekciya__illyustraciya', { 'sekciya__illyustraciya--para': s.dop_illyustraciya, 'sekciya__illyustraciya--s-shagami': s.shagi?.length > 0 }]}>
         <img src={put(s.kartinka)} alt={s.kartinka_alt} width={s.shirina} height={s.vysota} loading="lazy" />
         {s.dop_illyustraciya && (
           <img class="sekciya__dop-illyustraciya" src={put(s.dop_illyustraciya.kartinka)} alt={s.dop_illyustraciya.kartinka_alt} width={s.dop_illyustraciya.shirina} height={s.dop_illyustraciya.vysota} loading="lazy" />
         )}
-        {s.podpis && <figcaption>{s.podpis}</figcaption>}
+        {(s.podpis || s.shagi?.length > 0) && (
+          <figcaption>
+            {s.shagi?.length > 0 && <ol>{s.shagi.map((shag) => <li>{shag}</li>)}</ol>}
+            {s.podpis}
+          </figcaption>
+        )}
       </figure>
     )}
 
@@ -241,8 +241,6 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
   .sekciya__tekst p { margin: 0 0 16px; max-width: 85ch; font-size: 16px; line-height: 1.7; }
   .sekciya__tekst p:last-child { margin-bottom: 0; }
   .sekciya__tekst a { text-decoration: underline; text-underline-offset: 4px; }
-  .sekciya__tekst ol { margin: 0 0 16px; padding-inline-start: 1.5em; max-width: 85ch; font-size: 16px; line-height: 1.7; }
-  .sekciya__tekst li + li { margin-top: 8px; }
   .materialy-tovara { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
   .komplektaciya { margin-bottom: 28px; }
   .komplektaciya:last-child { margin-bottom: 0; }
@@ -322,6 +320,9 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
   }
   .sekciya__illyustraciya img { display: block; width: min(100%, 600px); height: auto; margin-inline: auto; }
   .sekciya__illyustraciya figcaption { max-width: 48ch; font-size: 16px; line-height: 1.6; color: var(--tekst-vtoroy); }
+  .sekciya__illyustraciya--s-shagami img { max-width: 440px; }
+  .sekciya__illyustraciya ol { margin: 0 0 16px; padding-inline-start: 1.5em; color: var(--tekst); }
+  .sekciya__illyustraciya li + li { margin-top: 8px; }
   .sekciya__illyustraciya--para {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(12px, 2vw, 24px);
@@ -330,6 +331,9 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
   .sekciya__dop-illyustraciya { border-radius: 12px; }
   @media (max-width: 820px) {
     .sekciya__illyustraciya--para { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .sekciya__illyustraciya--s-shagami { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 600px) {
     .sekciya__illyustraciya { grid-template-columns: minmax(0, 1fr); }
