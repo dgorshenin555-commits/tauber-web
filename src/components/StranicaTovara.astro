@@ -56,6 +56,13 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
 
     {s.tip === 'tekst' && <div class="sekciya__tekst">{s.abzacy.map((p) => <p>{p}</p>)}</div>}
 
+    {s.tip === 'illyustraciya' && (
+      <figure class="sekciya__illyustraciya">
+        <img src={put(s.kartinka)} alt={s.kartinka_alt} width={s.shirina} height={s.vysota} loading="lazy" />
+        {s.podpis && <figcaption>{s.podpis}</figcaption>}
+      </figure>
+    )}
+
     <!-- Комплектация отделяет состав схемы от проектных вариантов;
          поле gruppy приходит из отдельных content/tovary/aft-*.json. -->
     {s.tip === 'komplektaciya' && s.gruppy.map((g) => (
@@ -291,6 +298,22 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
   .sekciya__zagolovok { margin: 0 0 20px; font-size: 30px; font-weight: 300; letter-spacing: .005em; }
   .sekciya__vvodnyy-tekst { margin: -6px 0 20px; max-width: 95ch; font-size: 16px; line-height: 1.6; color: var(--tekst-vtoroy); }
 
+  .sekciya__illyustraciya {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(16px, 4vw, 48px);
+    align-items: center;
+    margin: 0;
+    padding: clamp(16px, 3vw, 28px);
+    background: #fff;
+    border-radius: var(--radius-karta);
+  }
+  .sekciya__illyustraciya img { display: block; width: min(100%, 600px); height: auto; margin-inline: auto; }
+  .sekciya__illyustraciya figcaption { max-width: 48ch; font-size: 16px; line-height: 1.6; color: var(--tekst-vtoroy); }
+  @media (max-width: 600px) {
+    .sekciya__illyustraciya { grid-template-columns: minmax(0, 1fr); }
+  }
+
   .sekciya__kartochki { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
   .sekciya__bloki { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
 
@@ -455,6 +478,14 @@ const prioritetnyyPodbor = d.podbor?.prioritet === true && d.podbor?.tip === 'da
   [data-vid-sekcii="postavki-trub"] .reshenie__opisanie {
     font-size: 15px;
     color: var(--tekst-vtoroy);
+  }
+  [data-vid-sekcii="proizvodstvo-trub"] .reshenie__kartinka {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  [data-vid-sekcii="postavki-trub"] .reshenie__kartinka {
+    height: auto;
+    aspect-ratio: 4 / 3;
   }
   @media (max-width: 1024px) {
     .fakty[data-stranica="aviation-kerosene-pipelines"] {
